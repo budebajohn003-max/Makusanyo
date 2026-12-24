@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bili za Vyumba</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#17211e;--mut:#66736e;--line:#e2e8e5;--brand:#0f5c4a;--ok:#16774c;--due:#9a5b00;--bad:#b3323c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#app{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);gap:8px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+h1{font-size:17px}h2{font-size:16px}small{color:var(--mut);font-size:12px}
+button,input,select{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px;cursor:pointer}
+.main{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.due{color:var(--due)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px #0000000a}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);padding:7px 0;text-align:center}
+#stats b{display:block;font-size:15px}
+input,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--card)}
+#chips{display:flex;gap:6px}#chips button{flex:1;padding:5px}#chips .on{border-color:var(--brand);color:var(--brand);font-weight:700}
+#list{flex:1;min-height:0;overflow-y:auto}
+.row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 10px}
+.row i{font-style:normal;font-weight:700;width:30px}.row span{flex:1;min-width:0}.row em{font-style:normal;text-align:right;font-size:12px}
+#add{margin-bottom:8px;padding:11px}
+dialog{border:0;border-radius:16px 16px 0 0;padding:14px;width:100%;max-width:560px;max-height:90%;margin:auto auto 0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0006}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:8px}
+#msg{color:var(--bad);font-size:12px;margin-bottom:6px}
+.scroll{max-height:40vh;overflow-y:auto}
+/* reference style: navy header, blue section bar, tight table */
+body{background:#f0f0f0;color:#222;font:12px/1.35 Arial,sans-serif}
+#app{padding:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 8px);gap:0}
+header{background:#1a365d;color:#fff;padding:9px 12px;border-radius:6px 6px 0 0}
+header h1{font-size:15px}header small{color:#dbe4f0;font-size:11px}
+header button{background:transparent;color:#fff;border-color:#ffffff55;padding:4px 10px}
+#stats{border-radius:0;border-width:0 0 1px;box-shadow:none;padding:5px 0}#stats b{font-size:13px}
+#q{border-radius:0;border-width:0 0 1px;padding:7px 12px}
+#chips{gap:0;background:#2c5282}#chips button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#dbe4f0;padding:6px}
+#chips .on{color:#fff;border-color:#fff}
+#list{border-radius:0;border:0;box-shadow:0 1px 4px #0000001a}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}
+th{position:sticky;top:0;background:#edf2f7;color:#1a365d;font-size:11px;text-align:left;padding:5px 6px;border-bottom:1px solid #cbd5e0}
+td{padding:5px 6px;border-bottom:1px solid #e2e8f0;font-size:11px;overflow-wrap:anywhere}
+tbody tr{cursor:pointer}
+#add{margin:8px 0 0;background:#1a365d;border-color:#1a365d;border-radius:6px}
+dialog{margin:auto;width:calc(100% - 24px);max-width:400px;max-height:85%;border-radius:8px;padding:0 12px 12px;box-shadow:0 8px 24px #0003}
+.top{position:sticky;top:0;background:#1a365d;color:#fff;margin:0 -12px 8px;padding:8px 12px}.top h2{font-size:14px}
+.top button{background:none;border:0;color:#fff;padding:2px 6px}
+.main{background:#2c5282;border-color:#2c5282}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:#edf2f7;border-radius:6px;padding:6px 0;margin:6px 0}.sum b{display:block}
+#chips button{font-size:11px;padding:6px 2px}
+.line button,td button{padding:5px 8px}
+#report{display:none}
+#bar{display:flex;background:#fff;border-bottom:1px solid var(--line)}#bar #q{flex:1;min-width:0;border:0}#today{margin:4px 6px 4px auto;padding:3px 8px;border:1px solid #cbd5e0;border-radius:6px;background:#edf2f7;color:#1a365d;font-weight:700;white-space:nowrap;align-self:center}
+@page{size:A4;margin:15mm}
+@media print{html,body{height:auto;overflow:visible;background:#fff}#app,dialog{display:none!important}#report{display:block;color:#000;font:11pt/1.4 Arial,sans-serif}#report h1{font-size:16pt;text-align:center}#report h2{font-size:12pt;margin:14px 0 6px}#report th,#report td{position:static;border:1px solid #555;padding:4px 6px;font-size:10pt}#report tr{break-inside:avoid}.sign{margin-top:30px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div><h1>Bili za Vyumba</h1><small id="period"></small></div><button id="menu" aria-label="Menyu">⋯</button></header>
+<div id="stats" class="box"></div>
+<div id="bar"><input id="q" placeholder="Tafuta chumba au jina"><div id="today"></div></div>
+<div id="chips"></div>
+<div id="list" class="box"></div>
+<button id="add" class="main">Sajili mpangaji</button>
+</div>
+<dialog id="d"></dialog>
+<div id="report"></div>
+<script>
+const KEY='roomBills_v2',OLD='roomBillsTracker_v1',FULL=25000,MID=13500,HALF=12500,OUT=10000;
+const $=s=>document.querySelector(s),d=$('#d');
+const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+const date=s=>{const[y,m,a]=s.split('-');return new Date(y,m-1,a)};
+const show=s=>s.split('-').reverse().join('/');
+const cycle=s=>{const x=date(s);return iso(new Date(x.getFullYear(),x.getMonth()-(x.getDate()<18),18))};
+const next=c=>{const x=date(c);return iso(new Date(x.getFullYear(),x.getMonth()+1,18))};
+const day25=c=>c.slice(0,8)+'25';
+const money=n=>Number(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>iso(new Date());
+
+const seed=[['01','Abdul',1],['03','Sylivia'],['04','John'],['05','Grace'],['06','Loveness'],['07','Halima'],['08','Nelson'],['09','Juliana'],['10','Nora'],['11','Lucas',1],['12','Leila',1],['13','Brandy',1],['14','Emily'],['15','Alinda',1],['18','Budeba',1],['19','Witnes'],['20','Emmanuel'],['22','Lukambura',1],['23','Abdallah',1]].map(([room,name,paid])=>({room,name,amount:FULL,paid:!!paid,paidDate:paid?'18/12/2026':''}));
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let data=read(KEY)||(read(OLD)||seed).map(r=>({room:r.room,name:r.name,rate:+r.amount||FULL,joined:'2026-12-18',out:'',half:false,paid:r.paid?{'2026-12-18':(r.paidDate||'18/12/2026')}:{}}));
+let filter='all';
+let loans=read(KEY+'_umeme')||[];
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const partsOf=(t,c)=>(t.part&&t.part[c])||[];
+/* money actually received in the current cycle, by payment date */
+const inNow=d=>cycle(d.split('/').reverse().join('-'))===cycle(today());
+const received=()=>sum(data,t=>sum(bills(t),x=>{const p=partsOf(t,x.c);return sum(p,y=>inNow(y.d)?y.a:0)+(t.paid[x.c]&&inNow(t.paid[x.c])?Math.max(0,x.amt-sum(p,y=>y.a)):0)}));
+const repaid=()=>sum(loans,l=>l.paid&&inNow(l.paid)?l.a:0);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(KEY+'_umeme',JSON.stringify(loans))}catch(e){alert('Imeshindikana kuhifadhi kwenye kifaa hiki.')}render()};
+
+const gap=(a,b)=>Math.round((date(b)-date(a))/864e5);
+/* days to the deadline: the 25th, then the 25th of the next month; after that, days late */
+function days(c){
+  const t=today(),end=t<=day25(c)?day25(c):day25(next(c)),n=gap(t,end);
+  return n<0?{n,text:`Siku ${-n} zimepita`,cls:'bad'}:{n,text:n?`Siku ${n} zimebaki`:'Mwisho leo',cls:'due'};
+}
+function bills(t){
+  const list=[],now=cycle(today()),first=cycle(t.joined);
+  for(let c=first;c<=now;c=next(c)){
+    if(t.out&&t.out<=c)break;
+    let amt=t.rate;
+    if(c===first&&t.joined>day25(c))amt=MID;
+    else if(c===first&&t.half)amt=HALF;
+    if(t.out&&t.out<next(c))amt=OUT;
+    const given=sum(partsOf(t,c),y=>y.a),paid=t.paid[c],left=paid?0:Math.max(0,amt-given);
+    let st='paid';
+    if(left){
+      if(c===now)st=today()<=day25(c)?'due':'wait';
+      else st=c===cycle(iso(new Date(date(now)-864e5)))&&today()<=day25(now)?'grace':'late';
+    }
+    list.push({c,amt,paid,st,left});
+  }
+  return list;
+}
+const LABEL={paid:['Amelipa','ok'],due:['Alipe hadi 25','due'],wait:['Atalipa 18–25 ijayo','due'],grace:['Deni, mwisho 25','bad'],late:['Amechelewa','bad']};
+function info(t){
+  const b=bills(t),owe=b.filter(x=>x.left);
+  const worst=['late','grace','due','wait'].find(s=>owe.some(x=>x.st===s))||'paid';
+  if(t.away)return{b,worst:'paid',old:0,debt:0,gone:t.out&&t.out<=today()};
+  return{b,worst,old:owe.filter(x=>x.c<cycle(today())).length,debt:owe.reduce((s,x)=>s+x.left,0),gone:t.out&&t.out<=today()};
+}
+function render(){
+  const now=cycle(today()),all=data.map((t,i)=>({t,i,...info(t)}));
+  $('#period').textContent=`${show(now)} – ${show(next(now))} · Siku ${gap(today(),next(now))} hadi tarehe 18`;
+  const got=received()-repaid();
+  $('#stats').innerHTML=`<div><small>Wapangaji</small><b>${all.filter(x=>!x.gone).length}</b></div><div><small>Zimekusanywa</small><b class="ok">${money(got)}</b></div><div><small>Madeni</small><b class="bad">${money(all.reduce((s,x)=>s+x.debt,0))}</b></div>`;
+  $('#chips').innerHTML=[['all','Wote'],['owe','Wanadaiwa'],['old','Deni la nyuma'],['out','Wanahama'],['umeme','Umeme']].map(([k,v])=>`<button data-f="${k}" class="${filter===k?'on':''}">${v}</button>`).join('');
+  const q=$('#q').value.toLowerCase();
+  const u=filter==='umeme';$('#today').textContent=show(today());
+  $('#q').hidden=u;$('#add').textContent=u?'Ongeza deni la umeme':'Sajili mpangaji';
+  if(u){$('#list').innerHTML=`<table><thead><tr><th>Tarehe</th><th>Mkopeshaji</th><th>Kiasi</th><th></th></tr></thead><tbody>${loans.map((l,i)=>`<tr><td>${show(l.date)}</td><td>${esc(l.who)}<br><small class="${l.paid?'ok':'bad'}">${l.paid?'Imelipwa '+l.paid:'Bado'}</small></td><td><b>${money(l.a)}</b></td><td><button data-a="loan" data-i="${i}" class="${l.paid?'':'main'}">${l.paid?'Bado':'Lipa'}</button> <button data-a="eloan" data-i="${i}">Hariri</button></td></tr>`).join('')||'<tr><td colspan="4">Hakuna deni la umeme.</td></tr>'}</tbody></table>`;return}
+  const rows=all.filter(x=>(x.t.room+' '+x.t.name).toLowerCase().includes(q)&&(filter==='all'||(filter==='owe'?x.debt:filter==='old'?x.old:x.t.out)))
+  .sort((a,b)=>a.t.room.localeCompare(b.t.room,undefined,{numeric:true}))
+  .map(x=>{
+    const first=x.t.away?null:x.b.find(y=>y.left),left=first&&days(first.c);
+    return `<tr data-i="${x.i}" tabindex="0"><td><b>${esc(x.t.room)}</b></td><td>${esc(x.t.name)}${x.t.out?`<br><small>${x.gone?'Amehama':'Anahama'} ${show(x.t.out)}</small>`:''}</td><td class="${x.t.away?'':left?left.cls:'ok'}">${x.t.away?'---':left?left.text:'Amelipa'}</td><td class="${x.debt?'bad':''}"><b>${x.t.away?'---':x.debt?money(x.debt):'—'}</b>${x.old?`<br><small class="bad">Miezi ${x.old} nyuma</small>`:''}</td></tr>`;
+  }).join('');
+  $('#list').innerHTML=`<table><colgroup><col style="width:13%"><col style="width:32%"><col style="width:32%"><col style="width:23%"></colgroup><thead><tr><th>Chumba</th><th>Jina</th><th>Siku</th><th>Deni</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Hakuna mpangaji hapa.</td></tr>'}</tbody></table>`;
+}
+function open(title,body,extra=''){
+  d.innerHTML=`<div class="top"><h2>${title}</h2><span>${extra}<button data-a="close" aria-label="Funga">✕</button></span></div>${body}`;
+  if(!d.open)d.showModal();
+}
+function card(i){
+  const t=data[i],{b,debt,old}=info(t),f=t.away?null:b.find(x=>x.left),left=f&&days(f.c);
+  open(`${esc(t.room)} · ${esc(t.name)}`,`<small>Aliingia ${show(t.joined)}${t.out?' · Kuhama '+show(t.out):''}</small><div class="sum"><div><small>Deni</small><b>${t.away?'---':money(debt)}</b></div><div><small>Miezi ya nyuma</small><b>${t.away?'---':old}</b></div><div><small>Muda</small><b class="${left?left.cls:'ok'}">${t.away?'---':left?left.text:'Amelipa'}</b></div></div><div class="scroll">${b.slice().reverse().map(x=>{const at=`data-c="${x.c}" data-i="${i}"`;return `<div class="line"><span>${show(x.c)}<br><small class="${LABEL[x.st][1]}">${!x.left?'Amelipa '+(x.paid||''):t.away?'---':days(x.c).text}</small>${partsOf(t,x.c).map((y,j)=>`<br><small>Alipunguza ${money(y.a)} (${y.d}) <button data-a="unpart" ${at} data-j="${j}" aria-label="Futa punguzo">✕</button></small>`).join('')}</span><b>${t.away&&x.left?'---':money(x.left||x.amt)}</b><span>${x.left?t.away?'':`<button data-a="part" ${at}>Punguza</button> <button data-a="pay" ${at} class="main">Lipa</button>`:`<button data-a="pay" ${at}>Bado</button>`}</span></div>`}).join('')||'<p>Hakuna bili bado.</p>'}</div><div class="acts"><button data-a="leave" data-i="${i}">Kuhama</button><button data-a="edit" data-i="${i}">Hariri</button><button data-a="del" data-i="${i}" class="bad">Futa</button></div>`,`<button data-a="away" data-i="${i}" style="border:0;margin-right:4px;color:#fff;font-weight:700;background:${t.away?'#16774c':'#b3323c'}">${t.away?'Yupo':'Hayupo'}</button> `);
+}
+function form(i){
+  const t=data[i]||{room:'',name:'',joined:today(),rate:FULL};
+  open(i<0?'Sajili mpangaji':'Hariri taarifa',`<form data-i="${i}"><label>Namba ya chumba<input name="room" required value="${esc(t.room)}"></label><label>Jina<input name="name" required value="${esc(t.name)}"></label><label>Tarehe ya kuingia<input type="date" name="joined" required value="${t.joined}"></label><label>Bili ya mwezi<input type="number" name="rate" min="1" required value="${t.rate}"></label><label id="opt">Malipo ya mwezi wa kwanza<select name="half"><option value="">Kamili (bili ya mwezi)</option><option value="1" ${t.half?'selected':''}>Nusu (12,500)</option></select></label><p id="fee" class="due"></p><p id="msg"></p><button class="main" style="width:100%">Hifadhi</button></form>`);
+  preview();
+}
+function preview(){
+  const f=d.querySelector('form');if(!f||!f.joined||!f.joined.value)return;
+  const mid=f.joined.value>day25(cycle(f.joined.value));
+  $('#opt').hidden=mid;
+  $('#fee').textContent=`Mwezi wa kwanza atalipa Tsh ${money(mid?MID:f.half.value?HALF:f.rate.value)}`;
+}
+d.addEventListener('input',preview);
+d.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,i=+f.dataset.i;
+  if(f.part){
+    const t=data[i],c=f.dataset.c,x=bills(t).find(y=>y.c===c),a=+f.part.value;
+    if(!(a>0&&a<=x.left)){$('#msg').textContent='Weka kiasi kati ya 1 na '+money(x.left);return}
+    t.part=t.part||{};(t.part[c]=partsOf(t,c)).push({a,d:show(today())});
+    if(a===x.left)t.paid[c]=show(today());
+    save();return card(i);
+  }
+  if(f.who){
+    const who=f.who.value.trim(),a=+f.a.value;
+    if(!who||!(a>0)){$('#msg').textContent='Jaza jina na kiasi.';return}
+    const more=f.more?+f.more.value||0:0;
+    if(!f.dataset.i)loans.push({who,a,date:f.date.value,paid:''});
+    else{
+      const l=loans[i],paid=l.paid;
+      Object.assign(l,{who,a:paid?a:a+more,date:f.date.value});
+      if(paid&&more)loans.push({who,a:more,date:today(),paid:''});
+    }save();return d.close();
+  }
+  if(f.out){
+    if(f.out.value&&f.out.value<data[i].joined){$('#msg').textContent='Tarehe ya kuhama iwe baada ya kuingia.';return}
+    data[i].out=f.out.value;save();return card(i);
+  }
+  const room=f.room.value.trim(),name=f.name.value.trim();
+  if(!room||!name){$('#msg').textContent='Jaza chumba na jina.';return}
+  if(data.some((x,j)=>j!==i&&!(x.out&&x.out<=f.joined.value)&&x.room.toLowerCase()===room.toLowerCase())){$('#msg').textContent='Chumba hiki tayari kina mpangaji.';return}
+  const v={room,name,joined:f.joined.value,rate:+f.rate.value,half:!!f.half.value};
+  if(i<0)data.push({...v,out:'',paid:{}});else Object.assign(data[i],v);
+  save();d.close();
+});
+function report(){
+  const now=cycle(today()),rows=[...data].sort((a,b)=>a.room.localeCompare(b.room,undefined,{numeric:true})).map(t=>({t,...info(t)}));
+  const table=(h,r)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr>${c.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('#report').innerHTML=`<h1>Ripoti ya Bili za Vyumba</h1><p>Kipindi: ${show(now)} – ${show(next(now))}<br>Imeandaliwa: ${show(today())}</p>
+  <h2>1. Wapangaji</h2>${table(['Na.','Chumba','Jina','Alichopunguza','Deni','Miezi ya nyuma','Hali'],rows.map((x,n)=>[n+1,esc(x.t.room),esc(x.t.name),money(sum(x.b,y=>sum(partsOf(x.t,y.c),z=>z.a))),x.t.away?'---':money(x.debt),x.t.away?'---':x.old,x.t.away?'Hayupo':x.debt?LABEL[x.worst][0]:'Amelipa']))}
+  <h2>2. Madeni ya umeme</h2>${table(['Tarehe','Mkopeshaji','Kiasi','Hali'],loans.map(l=>[show(l.date),esc(l.who),money(l.a),l.paid?'Imelipwa '+l.paid:'Bado']))}
+  <h2>3. Muhtasari (Tsh)</h2>${table(['Maelezo','Kiasi'],[['Zilizopokelewa kipindi hiki',money(received())],['Toa: umeme uliolipwa kipindi hiki',money(repaid())],['<b>Salio</b>','<b>'+money(received()-repaid())+'</b>'],['Madeni ya wapangaji',money(sum(rows,x=>x.debt))],['Deni la umeme bado',money(sum(loans,l=>l.paid?0:l.a))]])}
+  <p class="sign">Msimamizi: ______________ &nbsp; Sahihi: ______________</p>`;
+}
+function download(text,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+document.addEventListener('click',e=>{
+  const row=e.target.closest('tr[data-i]');if(row)return card(+row.dataset.i);
+  const b=e.target.closest('button');if(!b)return;
+  const {a,i,c,f}=b.dataset;
+  if(f){filter=f;return render()}
+  if(b.id==='add')return filter!=='umeme'?form(-1):open('Deni la umeme',`<form><label>Aliyekopesha<input name="who" required></label><label>Kiasi (Tsh)<input type="number" name="a" min="1" required></label><label>Tarehe<input type="date" name="date" value="${today()}" required></label><p id="msg"></p><button class="main">Hifadhi</button></form>`);
+  if(b.id==='menu')return open('Zaidi',`<div class="line"><span>Umeme</span><b>15,000</b></div><div class="line"><span>Maji</span><b>3,000</b></div><div class="line"><span>Taka na usafi</span><b>6,000</b></div><div class="line"><span>Ulinzi</span><b>1,000</b></div><div class="acts"><button data-a="csv">Pakua CSV</button><button data-a="backup">Backup</button><button data-a="print">Chapisha ripoti</button></div>`);
+  if(a==='close')d.close();
+  if(a==='away'){data[i].away=!data[i].away;save();card(+i)}
+  if(a==='print'){d.close();report();print()}
+  if(a==='backup')download(JSON.stringify({wapangaji:data,umeme:loans}),'room-bills-backup.json','application/json');
+  if(a==='csv')download('\ufeff'+[['Chumba','Jina','Mwezi','Kiasi','Hali','Alilipa'],...data.flatMap(t=>bills(t).map(x=>[t.room,t.name,x.c,x.amt,t.away&&x.left?'Hayupo':LABEL[x.st][0],x.paid||''])),[],['Umeme: tarehe','Mkopeshaji','Kiasi','Ililipwa'],...loans.map(l=>[l.date,l.who,l.a,l.paid||'Bado'])].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'room-bills.csv','text/csv');
+  if(a==='edit')form(+i);
+  if(a==='eloan'){const l=loans[i];open('Hariri deni la umeme',`<form data-i="${i}"><label>Aliyekopesha<input name="who" required value="${esc(l.who)}"></label><label>Kiasi (Tsh)<input type="number" name="a" min="1" required value="${l.a}"></label><label>Tarehe<input type="date" name="date" required value="${l.date}"></label><label>Ongeza kiasi (hiari)<input type="number" name="more" min="1"></label><p id="msg"></p><div class="line"><button type="button" class="bad" data-a="unloan" data-i="${i}">Futa</button><button class="main">Hifadhi</button></div></form>`)}
+  if(a==='leave')open('Kuhama',`<form data-i="${i}"><label>Tarehe ya kuhama<input type="date" name="out" value="${data[i].out||today()}"></label><p><small>Mwezi anaohama atalipa Tsh 10,000. Futa tarehe ili kughairi.</small></p><p id="msg"></p><button class="main">Hifadhi</button></form>`);
+  if(a==='part')return open('Punguza deni',`<form data-i="${i}" data-c="${c}"><label>Mwezi wa ${show(c)}, deni ${money(bills(data[+i]).find(x=>x.c===c).left)}<input type="number" name="part" min="1" required></label><p id="msg"></p><button class="main">Hifadhi</button></form>`);
+  const undo=(a==='pay'&&b.textContent==='Bado')||(a==='loan'&&loans[i].paid);
+  if(['pay','del','loan','unloan','unpart'].includes(a)&&!undo&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Thibitisha?';return}
+  if(a==='pay'){
+    const t=data[i];
+    if(undo){const x=bills(t).find(y=>y.c===c);delete t.paid[c];if(sum(partsOf(t,c),y=>y.a)>=x.amt)t.part[c].pop()}
+    else t.paid[c]=show(today());
+    save();card(+i);
+  }
+  if(a==='unpart'){data[i].part[c].splice(+b.dataset.j,1);delete data[i].paid[c];save();card(+i)}
+  if(a==='loan'){loans[i].paid=undo?'':show(today());save()}
+  if(a==='unloan'){loans.splice(+i,1);save();d.close()}
+  if(a==='del'){data.splice(+i,1);save();d.close()}
+});
+$('#q').oninput=render;
+$('#list').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.i)card(+e.target.dataset.i)};
+render();
+</script>
+</body>
+</html>
